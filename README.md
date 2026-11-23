@@ -5,6 +5,14 @@
 **Course:** AAI 590 Capstone Project  
 **Contributor:** Andrew Blumhardt (individual project)
 
+## Security Incident Classification Using GUIDE
+
+More than a decade after finishing my MBA, I felt ready to go back to school. I'd spent years working in cybersecurity, so a graduate program in cyber felt like a natural choice. About a year into that program, OpenAI released ChatGPT. Seeing how quickly it changed the conversation around AI made me realize how much I had to learn. That curiosity led me to the University of San Diego, where I started the Master of Science in Applied Artificial Intelligence program in fall 2024.
+
+I completed this individual capstone in December 2026, marking the final step toward my second master's degree. It felt fitting to close out my time at USD by bringing what I'd learned back to a problem I knew from cybersecurity. In spring 2027, I'll begin a three-year doctoral program at Penn State.
+
+When an incident contains several alerts, which ones deserve a closer look? Using Microsoft's GUIDE dataset, I explored whether machine learning could use the evidence attached to an alert to help analysts decide where to spend their time. This repository documents how I approached that question, from exploring the data to training and evaluating the models, along with what I learned along the way.
+
 ## Project overview
 
 This repository contains the full codebase and artifacts for the AAI 590 capstone.  
