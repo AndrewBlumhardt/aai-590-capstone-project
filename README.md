@@ -39,6 +39,23 @@ This repository is structured to support all required code deliverables:
 
 Final course outputs also include a final report PDF and presentation recording.
 
+## Current notebook and recorded results
+
+The primary working notebook is now included:
+
+- `notebooks/GUIDE_Security_Incident_Classification.ipynb`
+
+This notebook covers incident loading, alert-level feature construction, detector-history baseline, random forest, and a NumPy feedforward neural network, then evaluates fixed models on a held-out partition.
+
+Recorded run summary from the notebook:
+
+- Held-out alerts evaluated: **12,822**
+- Test macro-F1: **Detector history 0.6675**, **Random forest 0.6507**, **Neural network 0.6274**
+- In this run, evidence-based models did not beat the detector-only baseline on the held-out split.
+- Neural network false-positive recall: **0.25** (539 / 2,184), with many false-positive alerts predicted as true positive.
+
+These are run-specific results from one sampled split using inherited incident grades as alert-level proxy labels.
+
 ## Repository structure
 
 ```text
@@ -70,9 +87,13 @@ aai-590-capstone-project/
 6. Module 6: model refinement and results development
 7. Module 7: final report, final codebase, and final presentation
 
-## Notebook placeholders (planned)
+## Notebook workflow
 
-Suggested notebook sequence:
+Current notebook:
+
+1. `GUIDE_Security_Incident_Classification.ipynb`
+
+Optional future notebook split:
 
 1. `01_data_audit_and_quality_checks.ipynb`
 2. `02_eda_and_label_analysis.ipynb`
@@ -84,10 +105,12 @@ Suggested notebook sequence:
 
 ## Getting started
 
-1. Create and activate a Python environment (3.10+ recommended).
-2. Install project dependencies as they are added.
-3. Place dataset files in `data/raw/`.
-4. Run notebooks in order and export key visuals to `images/` or `reports/figures/`.
+1. **Recommended:** run in **Google Colab** for evaluation and testing (the current notebook was created and executed there).
+2. Alternative local execution is supported (for example, VS Code with Jupyter).
+3. Create and activate a Python environment (3.10+ recommended) if running locally.
+4. Install project dependencies as they are added.
+5. Place dataset files in `data/raw/`.
+6. Run the notebook and export key visuals to `images/` or `reports/figures/`.
 
 ## Academic integrity and AI assistance
 
