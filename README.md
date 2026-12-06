@@ -3,17 +3,19 @@
 **Andrew Blumhardt · AAI 590 Individual Capstone · University of San Diego**  
 **M.S. in Applied Artificial Intelligence · Fall 2024–December 2026**
 
-This individual capstone concludes the two-year Master of Science in Applied Artificial Intelligence program at the University of San Diego. It applies that work to a question security analysts face whenever a case contains dozens of alerts: which ones deserve a closer look first?
+This individual capstone concludes the two-year Master of Science in Applied Artificial Intelligence program at the University of San Diego. It applies that work to a question security analysts face whenever an incident contains dozens of alerts: which ones deserve a closer look first?
 
 ![Project workflow and experiment framing](images/main.png)
 
+*Figure 1. End-to-end alert triage workflow from evidence aggregation to confidence-based recommendation output.*
+
 ## Why focus on alerts?
 
-**An alert is evidence. An incident or case is the investigation.** Consider a break-in where police investigators find 50 fingerprints. A triage process could set aside prints that can be explained, such as those belonging to residents, and focus attention on prints that warrant a closer look. The prints stay in the record and can be revisited if new information changes their significance.
+**An alert records evidence. An incident is the investigation context.** Consider a break-in where police investigators find 50 fingerprints. A triage process could set aside prints that can be explained, such as those belonging to residents, and focus attention on prints that warrant a closer look. The prints stay in the record and can be revisited if new information changes their significance.
 
-A security alert records a particular observation or detection and may recur. An incident or case evolves as new alerts and other evidence come to light. At this stage, the project applies machine learning to triage individual alerts so the analyst can decide where to focus as the investigation develops.
+A security alert records evidence tied to a particular detection and may recur. An incident evolves as new alerts and other evidence come to light. At this stage, the project applies machine learning to triage individual alerts so the analyst can decide where to focus as the investigation develops.
 
-Automated case closure would be a separate workflow. An enterprise might define explicit closure rules, such as requiring each alert to be reviewed and resolved as a false positive and checking that no other evidence remains unresolved. Human review may still be appropriate before closing a case, especially when evidence is incomplete or the consequences of missing a threat are significant.
+Automated incident closure would be a separate workflow. An enterprise might define explicit closure rules, such as requiring each alert to be reviewed and resolved as a false positive and checking that no other evidence remains unresolved. Human review may still be appropriate before closing an incident, especially when evidence is incomplete or the consequences of missing a threat are significant.
 
 ## What the experiment tests
 
@@ -21,7 +23,7 @@ The project uses GUIDE, a publicly available labeled dataset for security resear
 
 ## Start here
 
-- [**Final executed notebook**](notebooks/GUIDE_Security_Incident_Classification.ipynb) has the code, charts, evaluation tables, and case walkthrough.
+- [**Final executed notebook**](notebooks/GUIDE_Security_Incident_Classification.ipynb) has the code, charts, evaluation tables, and incident walkthrough.
 - [**Notebook PDF export**](notebooks/GUIDE_Security_Incident_Classification.pdf) is included for assignment submission packaging.
 - [**Notebook guide**](notebooks/README.md) explains how to reproduce the run, what each stage does, and how to read the results.
 - [**Final white paper (PDF)**](whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
@@ -35,6 +37,8 @@ The notebook covers data ingestion and quality checks, exploratory data analysis
 On **12,822 held-out alerts**, the calibrated forest with detector, category, and evidence features achieved **0.710 macro-F1**, compared with **0.663** for calibrated detector history. Detector history was selected for the 85% triage workflow because it covered the most alerts among candidates that met the selection group's precision and minimum-count requirements. That distinction matters when the goal is deciding which alerts can be deferred safely. The project previously examined this holdout, so the results are exploratory.
 
 ![Holdout recommendation and precision summary](images/results.png)
+
+*Figure 2. Holdout recommendation outcomes at the fixed 85% threshold and associated precision/coverage summary.*
 
 ## Models, methods, and tools
 
@@ -50,30 +54,10 @@ The notebook runs in Python and was executed in Google Colab. **pandas** reads G
 
 ## Repository outline
 
-```text
-aai-590-capstone-project/
-├── data/
-│   ├── raw/                                      # Local GUIDE CSV staging (not committed)
-│   └── README.md                                # Data setup notes
-├── images/
-│   ├── main.png
-│   ├── eda.png
-│   ├── comparison.png
-│   ├── results.png
-│   └── README.md                                # Image asset notes
-├── notebooks/
-│   ├── GUIDE_Security_Incident_Classification.ipynb
-│   ├── GUIDE_Security_Incident_Classification.pdf
-│   └── README.md
-├── whitepaper/
-│   ├── AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf
-│   └── README.md                                # White-paper location and report notes
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-White paper path: `whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf`.
+- `notebooks/`: executed notebook (`.ipynb`), notebook PDF export, and notebook guide.
+- `whitepaper/`: final capstone white paper PDF and folder notes.
+- `images/`: workflow, EDA, model-comparison, and results figures used in the documentation.
+- `data/raw/`: local GUIDE CSV staging location (not committed).
 
 ## References
 

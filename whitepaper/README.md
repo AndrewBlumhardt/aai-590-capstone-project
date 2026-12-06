@@ -1,4 +1,4 @@
-# whitepaper
+# White Paper
 
 Store final report artifacts in this folder.
 

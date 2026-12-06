@@ -6,9 +6,9 @@
 
 This notebook demonstrates one way to use machine learning for alert triage. It scores individual alerts and shows which ones would receive a recommended disposition, which would remain inconclusive, and how that choice changes with confidence. The saved cells show the December 2026 Colab run, so you can review the charts, results, and replay directly on GitHub.
 
-## How the alert recommendation fits into a case
+## How the alert recommendation fits into an incident
 
-**An alert is evidence. An incident or case is the investigation.** In a break-in, investigators may set aside fingerprints that can be explained and give unexplained prints a closer look. The original evidence stays available. The notebook applies this idea to alerts. Each alert records an observation that can be triaged on its own, while the case evolves as the analyst finds new evidence. The output is an alert recommendation for analyst review. Case closure is a separate workflow that can use explicit rules and human review.
+**An alert records evidence. An incident is the investigation context.** In a break-in, investigators may set aside fingerprints that can be explained and give unexplained prints a closer look. The original evidence stays available. The notebook applies this idea to alerts. Each alert records evidence that can be triaged on its own, while the incident evolves as the analyst finds new evidence. The output is an alert recommendation for analyst review. Incident closure is a separate workflow that can use explicit rules and human review.
 
 [**Final white paper (PDF)**](../whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
 
@@ -34,9 +34,11 @@ Open the notebook from the repository root or the `notebooks/` directory, or use
 | Features and partitions | Groups evidence into one row per alert and keeps alerts from the same incident together. About 70% of sampled incidents are used for training, 15% are divided between calibration and model selection, and 15% are used for testing. |
 | Model comparisons | Starts with detector history. Random forests compare detector identity, category, and evidence inputs. A weighted forest, logistic regression, histogram gradient boosting, and a two-hidden-layer neural network provide additional comparisons. |
 | Calibration and triage | Adjusts probability scores on a separate calibration partition. Picks an overall classifier by macro-F1 and a triage candidate by coverage subject to the selection group's precision and minimum-count requirements. |
-| Holdout and replay | Checks agreement with GUIDE, shows recommendation precision and coverage, and rebuilds six alerts from one case to confirm that scoring the original evidence reproduces the batch results. |
+| Holdout and replay | Checks agreement with GUIDE, shows recommendation precision and coverage, and rebuilds six alerts from one incident to confirm that scoring the original evidence reproduces the batch results. |
 
 ![Exploratory data analysis sample output](../images/eda.png)
+
+*Figure 1. Exploratory data analysis view highlighting missingness and distribution signals used in feature design.*
 
 ## Models, methods, and tools
 
@@ -79,6 +81,8 @@ The detector-history baseline estimates a grade using a detector's past outcomes
 | Precision among false-positive recommendations | **100.0%** | 99.3% |
 
 ![Model comparison and triage tradeoff view](../images/comparison.png)
+
+*Figure 2. Model-selection and threshold-tradeoff view used to choose the recommendation workflow policy.*
 
 Macro-F1 averages performance across the three grades equally. The calibrated forest led on that measure. Detector history was the candidate selected for the 85% workflow, based on the separate selection group's criteria. The holdout tables show the tradeoff: the forest made more recommendations, with slightly lower precision. It also routed one alert with an inherited true-positive grade to the false-positive queue.
 
