@@ -24,7 +24,7 @@ The project uses GUIDE, a publicly available labeled dataset for security resear
 - [**Final executed notebook**](notebooks/GUIDE_Security_Incident_Classification.ipynb) has the code, charts, evaluation tables, and case walkthrough.
 - [**Notebook PDF export**](notebooks/GUIDE_Security_Incident_Classification.pdf) is included for assignment submission packaging.
 - [**Notebook guide**](notebooks/README.md) explains how to reproduce the run, what each stage does, and how to read the results.
-- [**Final white paper (PDF)**](White%20Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
+- [**Final white paper (PDF)**](whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
 
 The notebook was built and tested in [Google Colab](https://colab.research.google.com/), the recommended environment for running or demonstrating it. Download the `.ipynb`, upload it to Colab, and run the cells from top to bottom. The setup cell can retrieve the GUIDE v2 training CSV or use a local copy. The notebook guide also covers local Jupyter and VS Code setup.
 
@@ -65,7 +65,7 @@ aai-590-capstone-project/
 │   ├── GUIDE_Security_Incident_Classification.ipynb
 │   ├── GUIDE_Security_Incident_Classification.pdf
 │   └── README.md
-├── White Paper/
+├── whitepaper/
 │   ├── AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf
 │   └── README.md                                # White-paper location and report notes
 ├── .gitignore
@@ -73,7 +73,7 @@ aai-590-capstone-project/
 └── README.md
 ```
 
-White paper path: `White Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf`.
+White paper path: `whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf`.
 
 ## References
 

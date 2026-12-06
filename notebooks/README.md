@@ -10,7 +10,7 @@ This notebook demonstrates one way to use machine learning for alert triage. It 
 
 **An alert is evidence. An incident or case is the investigation.** In a break-in, investigators may set aside fingerprints that can be explained and give unexplained prints a closer look. The original evidence stays available. The notebook applies this idea to alerts. Each alert records an observation that can be triaged on its own, while the case evolves as the analyst finds new evidence. The output is an alert recommendation for analyst review. Case closure is a separate workflow that can use explicit rules and human review.
 
-[**Final white paper (PDF)**](../White%20Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
+[**Final white paper (PDF)**](../whitepaper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
 
 ## Run in Google Colab
 
