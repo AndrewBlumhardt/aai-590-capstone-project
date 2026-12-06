@@ -1,3 +1,7 @@
 # Report artifacts
 
-Place report drafts and generated figures in this folder.
+Store report drafts in this folder.
+
+Planned white paper filename:
+
+- `machine-learning-for-security-alert-triage-using-guide.md`

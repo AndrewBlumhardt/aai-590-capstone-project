@@ -1,122 +1,87 @@
-# AAI 590 Capstone Project
+# Security Alert Triage Using GUIDE
 
-**Project title:** Security Incident Classification Using GUIDE  
-**Program:** M.S. in Applied Artificial Intelligence, University of San Diego  
-**Course:** AAI 590 Capstone Project  
-**Contributor:** Andrew Blumhardt (individual project)
+**Andrew Blumhardt · AAI 590 Individual Capstone · University of San Diego**  
+**M.S. in Applied Artificial Intelligence · Fall 2024–December 2026**
 
-## Security Incident Classification Using GUIDE
+This individual capstone concludes the two-year Master of Science in Applied Artificial Intelligence program at the University of San Diego. It applies that work to a question security analysts face whenever a case contains dozens of alerts: which ones deserve a closer look first?
 
-More than a decade after finishing my MBA, I felt ready to go back to school. I'd spent years working in cybersecurity, so a graduate program in cyber felt like a natural choice. About a year into that program, OpenAI released ChatGPT. Seeing how quickly it changed the conversation around AI made me realize how much I had to learn. That curiosity led me to the University of San Diego, where I started the Master of Science in Applied Artificial Intelligence program in fall 2024.
+![Project workflow and experiment framing](images/main.png)
 
-I completed this individual capstone in December 2026, marking the final step toward my second master's degree. It felt fitting to close out my time at USD by bringing what I'd learned back to a problem I knew from cybersecurity. In spring 2027, I'll begin a three-year doctoral program at Penn State.
+## Why focus on alerts?
 
-When an incident contains several alerts, which ones deserve a closer look? Using Microsoft's GUIDE dataset, I explored whether machine learning could use the evidence attached to an alert to help analysts decide where to spend their time. This repository documents how I approached that question, from exploring the data to training and evaluating the models, along with what I learned along the way.
+**An alert is evidence. An incident or case is the investigation.** Consider a break-in where police investigators find 50 fingerprints. A triage process could set aside prints that can be explained, such as those belonging to residents, and focus attention on prints that warrant a closer look. The prints stay in the record and can be revisited if new information changes their significance.
 
-## Project overview
+A security alert records a particular observation or detection and may recur. An incident or case evolves as new alerts and other evidence come to light. At this stage, the project applies machine learning to triage individual alerts so the analyst can decide where to focus as the investigation develops.
 
-This repository contains the full codebase and artifacts for the AAI 590 capstone.  
-The project evaluates whether machine learning can help security operations analysts classify individual security alerts as:
+Automated case closure would be a separate workflow. An enterprise might define explicit closure rules, such as requiring each alert to be reviewed and resolved as a false positive and checking that no other evidence remains unresolved. Human review may still be appropriate before closing a case, especially when evidence is incomplete or the consequences of missing a threat are significant.
 
-1. True positive
-2. False positive
-3. Benign positive
+## What the experiment tests
 
-The working dataset is the GUIDE corpus introduced in:
+The project uses GUIDE, a publicly available labeled dataset for security research, to build a proof of concept that scores individual alerts. If the leading true-positive or false-positive score is above 85%, the notebook recommends a disposition. Otherwise the alert stays inconclusive, with its evidence available to the analyst. GUIDE supplies grades for whole incidents, so each alert in this experiment uses its parent's grade as a stand-in. A confirmed incident can include benign alerts. A live system would need evaluation on independently reviewed alert labels.
 
-- Freitas, S., Kalajdjieski, J., Gharib, A., & McCann, R. (2024). *AI-driven guided response for security operation centers with Microsoft Copilot for Security*. arXiv. https://doi.org/10.48550/arXiv.2407.09017
+## Start here
 
-## Capstone deliverables
+- [**Final executed notebook**](notebooks/GUIDE_Security_Incident_Classification.ipynb) has the code, charts, evaluation tables, and case walkthrough.
+- [**Notebook guide**](notebooks/README.md) explains how to reproduce the run, what each stage does, and how to read the results.
+- **Machine Learning for Security Alert Triage Using GUIDE** is the planned Markdown version of the final capstone report. It will appear at `reports/machine-learning-for-security-alert-triage-using-guide.md`.
 
-This repository is structured to support all required code deliverables:
+The notebook was built and tested in [Google Colab](https://colab.research.google.com/), the recommended environment for running or demonstrating it. Download the `.ipynb`, upload it to Colab, and run the cells from top to bottom. The setup cell can retrieve the GUIDE v2 training CSV or use a local copy. The notebook guide also covers local Jupyter and VS Code setup.
 
-- Data cleaning
-- Exploratory data analysis (EDA)
-- Model and pipeline design
-- Model training
-- Model optimization
-- Model and pipeline analysis/discussion
+## What the capstone demonstrates
 
-Final course outputs also include a final report PDF and presentation recording.
+The notebook covers data ingestion and quality checks, exploratory data analysis, alert-level feature engineering, incident-grouped data splitting, baseline and model training, feature and class-weight comparisons, score calibration, threshold evaluation, and a replay from original evidence. The comparison includes detector history, random forests, logistic regression, histogram gradient boosting, and a two-hidden-layer neural network.
 
-## Current notebook and recorded results
+On **12,822 held-out alerts**, the calibrated forest with detector, category, and evidence features achieved **0.710 macro-F1**, compared with **0.663** for calibrated detector history. Detector history was selected for the 85% triage workflow because it covered the most alerts among candidates that met the selection group's precision and minimum-count requirements. That distinction matters when the goal is deciding which alerts can be deferred safely. The project previously examined this holdout, so the results are exploratory.
 
-The primary working notebook is now included:
+![Holdout recommendation and precision summary](images/results.png)
 
-- `notebooks/GUIDE_Security_Incident_Classification.ipynb`
+## Models, methods, and tools
 
-This notebook covers incident loading, alert-level feature construction, detector-history baseline, random forest, and a NumPy feedforward neural network, then evaluates fixed models on a held-out partition.
+The notebook runs in Python and was executed in Google Colab. **pandas** reads GUIDE in chunks and groups evidence into one row per alert. **NumPy** supports numerical scoring, **scikit-learn** handles preprocessing, model training, calibration, and evaluation, and **Matplotlib** produces the exploratory and reliability plots. **KaggleHub** retrieves the dataset when a local CSV is unavailable.
 
-Recorded run summary from the notebook:
+| Method | Role in the experiment |
+| --- | --- |
+| Detector-history baseline | Estimates grade probabilities from the training history of each detector and uses the overall training prior for unseen detectors. |
+| Random forests | Compare detector-only, detector-and-category, and all-feature inputs under the same tree settings. A separate class-weighted forest tests whether giving less common grades more weight changes the result. |
+| Logistic regression and histogram gradient boosting | Compare a linear classifier with a nonlinear boosted-tree ensemble on the same features. |
+| Multilayer perceptron | Trains a feedforward neural network using scikit-learn's `MLPClassifier`, with hidden layers of 128 and 64 units. It reached its 20-iteration limit without converging in the saved run. |
+| Probability calibration and threshold evaluation | Fit a logistic calibration model on a separate incident group. Compare candidates on a selection group using macro-F1 and, separately, coverage subject to precision and call-count requirements. Evaluate the fixed 85% cutoff on the holdout. |
 
-- Held-out alerts evaluated: **12,822**
-- Test macro-F1: **Detector history 0.6675**, **Random forest 0.6507**, **Neural network 0.6274**
-- In this run, evidence-based models did not beat the detector-only baseline on the held-out split.
-- Neural network false-positive recall: **0.25** (539 / 2,184), with many false-positive alerts predicted as true positive.
-
-These are run-specific results from one sampled split using inherited incident grades as alert-level proxy labels.
-
-## Repository structure
+## Repository outline
 
 ```text
 aai-590-capstone-project/
-├── archive/                  # Archived drafts and retired artifacts
 ├── data/
-│   ├── raw/                  # Original source files (do not modify in place)
-│   ├── interim/              # Intermediate transformed data
-│   └── processed/            # Modeling-ready datasets
-├── final_submission/         # Final files submitted for Module 7
-├── images/                   # Plots, diagrams, and exported visuals
-├── notebooks/                # Jupyter notebooks by milestone/task
-├── references/               # Notes and citation support material
+│   ├── raw/                                      # Local GUIDE CSV staging (not committed)
+│   └── README.md                                # Data setup notes
+├── images/
+│   ├── main.png
+│   ├── eda.png
+│   ├── comparison.png
+│   ├── results.png
+│   └── README.md                                # Image asset notes
+├── notebooks/
+│   ├── GUIDE_Security_Incident_Classification.ipynb
+│   └── README.md
 ├── reports/
-│   └── figures/              # Figures used in report and slides
-├── src/                      # Reusable Python source code
+│   └── README.md                                # White-paper location and report notes
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-## Weekly execution plan (7 modules)
+Planned white paper path: `reports/machine-learning-for-security-alert-triage-using-guide.md`.
 
-1. Module 1: project scope, topic selection, dataset confirmation
-2. Module 2: project management plan and repository setup
-3. Module 3: data audit, cleaning, and EDA
-4. Module 4: background review and method selection
-5. Module 5: model design and initial training (methodology draft)
-6. Module 6: model refinement and results development
-7. Module 7: final report, final codebase, and final presentation
+## References
 
-## Notebook workflow
+- **GUIDE dataset and labeling.** Freitas, S., Kalajdjieski, J., Gharib, A., & McCann, R. (2024). arXiv preprint 2407.09017. This paper introduces GUIDE and describes the analyst-assigned incident grades used in this project. [Read the GUIDE research paper](https://arxiv.org/abs/2407.09017)
 
-Current notebook:
+## AI assistance
 
-1. `GUIDE_Security_Incident_Classification.ipynb`
+[OpenAI ChatGPT](https://chatgpt.com/) assisted with drafting and revising notebook code and Markdown, interpreting saved evaluation outputs, and checking the workflow with synthetic data. The reported metrics and replay come from the saved GUIDE execution.
 
-Optional future notebook split:
+## Practical use and the next implementation
 
-1. `01_data_audit_and_quality_checks.ipynb`
-2. `02_eda_and_label_analysis.ipynb`
-3. `03_feature_engineering_and_splits.ipynb`
-4. `04_baseline_detector_history_model.ipynb`
-5. `05_tree_based_model.ipynb`
-6. `06_feedforward_neural_network.ipynb`
-7. `07_evaluation_error_analysis_and_calibration.ipynb`
+The capstone demonstrates how a confidence-based triage capability could fit into an existing detection, alerting, or incident management product. It could also be the basis for a standalone triage service. In either setting, the recommendation and its confidence would accompany the alert so analysts could prioritize review while retaining access to the original evidence.
 
-## Getting started
-
-1. **Recommended:** run in **Google Colab** for evaluation and testing (the current notebook was created and executed there).
-2. Alternative local execution is supported (for example, VS Code with Jupyter).
-3. Create and activate a Python environment (3.10+ recommended) if running locally.
-4. Install project dependencies as they are added.
-5. Place dataset files in `data/raw/`.
-6. Run the notebook and export key visuals to `images/` or `reports/figures/`.
-
-## Academic integrity and AI assistance
-
-Use AI tools only within course policy and explicitly disclose assistance in submissions.  
-Disclosures should specify what AI contributed (e.g., drafting support, formatting, source discovery) and what was independently validated by the author.
-
-## License
-
-This project is licensed under the MIT License. See `LICENSE`.
+An enterprise implementation would start with a broad dataset of independently reviewed alerts with high-confidence true-positive and false-positive labels. GUIDE supplies incident-level labels, so it serves as a starting point for demonstrating the workflow. A separately reviewed collection of the organization's own alerts could then help adapt the model and its thresholds to local detectors, assets, and patterns of normal activity. Periodic reevaluation on recent local alerts would show how often recommendations are correct, how much of the queue they cover, and how often a real threat would be set aside. Those findings would guide recalibration and retraining.
