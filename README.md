@@ -22,8 +22,9 @@ The project uses GUIDE, a publicly available labeled dataset for security resear
 ## Start here
 
 - [**Final executed notebook**](notebooks/GUIDE_Security_Incident_Classification.ipynb) has the code, charts, evaluation tables, and case walkthrough.
+- [**Notebook PDF export**](notebooks/GUIDE_Security_Incident_Classification.pdf) is included for assignment submission packaging.
 - [**Notebook guide**](notebooks/README.md) explains how to reproduce the run, what each stage does, and how to read the results.
-- **Machine Learning for Security Alert Triage Using GUIDE** is the planned Markdown version of the final capstone report. It will appear at `reports/machine-learning-for-security-alert-triage-using-guide.md`.
+- [**Final white paper (PDF)**](White%20Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
 
 The notebook was built and tested in [Google Colab](https://colab.research.google.com/), the recommended environment for running or demonstrating it. Download the `.ipynb`, upload it to Colab, and run the cells from top to bottom. The setup cell can retrieve the GUIDE v2 training CSV or use a local copy. The notebook guide also covers local Jupyter and VS Code setup.
 
@@ -62,15 +63,17 @@ aai-590-capstone-project/
 │   └── README.md                                # Image asset notes
 ├── notebooks/
 │   ├── GUIDE_Security_Incident_Classification.ipynb
+│   ├── GUIDE_Security_Incident_Classification.pdf
 │   └── README.md
-├── reports/
+├── White Paper/
+│   ├── AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf
 │   └── README.md                                # White-paper location and report notes
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-Planned white paper path: `reports/machine-learning-for-security-alert-triage-using-guide.md`.
+White paper path: `White Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf`.
 
 ## References
 

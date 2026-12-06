@@ -1,6 +1,6 @@
 # Capstone notebook
 
-[**Open the executed GUIDE notebook**](GUIDE_Security_Incident_Classification.ipynb) · [Project overview](../README.md)
+[**Open the executed GUIDE notebook**](GUIDE_Security_Incident_Classification.ipynb) · [Notebook PDF export](GUIDE_Security_Incident_Classification.pdf) · [Project overview](../README.md)
 
 **Andrew Blumhardt · University of San Diego · AAI 590 Individual Capstone · December 2026**
 
@@ -10,7 +10,7 @@ This notebook demonstrates one way to use machine learning for alert triage. It 
 
 **An alert is evidence. An incident or case is the investigation.** In a break-in, investigators may set aside fingerprints that can be explained and give unexplained prints a closer look. The original evidence stays available. The notebook applies this idea to alerts. Each alert records an observation that can be triaged on its own, while the case evolves as the analyst finds new evidence. The output is an alert recommendation for analyst review. Case closure is a separate workflow that can use explicit rules and human review.
 
-**Machine Learning for Security Alert Triage Using GUIDE** is the planned Markdown version of the final capstone report. It will appear at `../reports/machine-learning-for-security-alert-triage-using-guide.md`.
+[**Final white paper (PDF)**](../White%20Paper/AAI590_Final_Project_Whitepaper_GUIDE_Alert_Triage.pdf) contains the closing report narrative.
 
 ## Run in Google Colab
 
