@@ -5,9 +5,20 @@
 
 This individual capstone concludes the two-year Master of Science in Applied Artificial Intelligence program at the University of San Diego. It applies that work to a question security analysts face whenever an incident contains dozens of alerts: which ones deserve a closer look first?
 
+As part of my capstone assignment, I was required to deliver a short presentation describing the project. If you are interested, the related video is linked below.
+
+<p align="center">
+  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">
+    <img src="images/presentation-cover.png" alt="Capstone presentation title slide" width="50%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">Watch the capstone presentation video on YouTube</a>
+</p>
+
 ![Project workflow and experiment framing](images/main.png)
 
-*Figure 1. End-to-end alert triage workflow from evidence aggregation to confidence-based recommendation output.*
+*Figure 2. End-to-end alert triage workflow from evidence aggregation to confidence-based recommendation output.*
 
 ## Why focus on alerts?
 

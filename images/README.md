@@ -8,3 +8,4 @@ Current README-linked assets:
 - `eda.png`
 - `comparison.png`
 - `results.png`
+- `presentation-cover.png`
