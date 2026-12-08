@@ -5,20 +5,9 @@
 
 This individual capstone concludes the two-year Master of Science in Applied Artificial Intelligence program at the University of San Diego. It applies that work to a question security analysts face whenever an incident contains dozens of alerts: which ones deserve a closer look first?
 
-As part of my capstone assignment, I was required to deliver a short presentation describing the project. If you are interested, the related video is linked below.
-
-<p align="center">
-  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">
-    <img src="images/presentation-cover.png" alt="Capstone presentation title slide" width="50%" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">Watch the capstone presentation video on YouTube</a>
-</p>
-
 ![Project workflow and experiment framing](images/main.png)
 
-*Figure 2. End-to-end alert triage workflow from evidence aggregation to confidence-based recommendation output.*
+*Figure 1. End-to-end alert triage workflow from evidence aggregation to confidence-based recommendation output.*
 
 ## Why focus on alerts?
 
@@ -83,3 +72,14 @@ The notebook runs in Python and was executed in Google Colab. **pandas** reads G
 The capstone demonstrates how a confidence-based triage capability could fit into an existing detection, alerting, or incident management product. It could also be the basis for a standalone triage service. In either setting, the recommendation and its confidence would accompany the alert so analysts could prioritize review while retaining access to the original evidence.
 
 An enterprise implementation would start with a broad dataset of independently reviewed alerts with high-confidence true-positive and false-positive labels. GUIDE supplies incident-level labels, so it serves as a starting point for demonstrating the workflow. A separately reviewed collection of the organization's own alerts could then help adapt the model and its thresholds to local detectors, assets, and patterns of normal activity. Periodic reevaluation on recent local alerts would show how often recommendations are correct, how much of the queue they cover, and how often a real threat would be set aside. Those findings would guide recalibration and retraining.
+
+As part of my capstone assignment, I was required to deliver a short presentation describing the project. If you are interested, the related video is linked below.
+
+<p align="center">
+  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">
+    <img src="images/presentation-cover.png" alt="Capstone presentation title slide" width="50%" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://youtu.be/9G0Q8_HlxVk" target="_blank" rel="noopener noreferrer">Watch the capstone presentation video on YouTube</a>
+</p>
